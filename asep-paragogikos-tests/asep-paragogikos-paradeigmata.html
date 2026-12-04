@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Παραγωγικός συλλογισμός · Παραδείγματα</title>
+<style>
+:root{--ink:#1d2433;--muted:#5d6678;--line:#dfe3ea;--bg:#f6f7f9;--acc:#1f4e79;--acc2:#2c6aa0;--ok:#1d7a46;--bad:#b3261e;--sel:#e8f0fa;--busy:#3a3f4a;--grey:#b9bfc9;--mt:#2c6aa0}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:10px}
+p{margin:.4em 0}ul{margin:.3em 0 .5em 1.2em;padding:0}li{margin:.15em 0}
+.muted{color:var(--muted)}
+.hint{font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.exq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 16px}
+.exq h2{font-size:1.1rem;margin:0 0 4px;color:var(--acc)}
+.btn{appearance:none;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:.5em 1em;font-size:.95rem;cursor:pointer;font-weight:600;font-family:inherit}
+.btn:hover{background:var(--acc2)}.btn.ghost{background:#fff;color:var(--acc)}.btn.ghost:hover{background:var(--sel)}
+.lnk{background:none;border:none;color:var(--acc);font-weight:600;cursor:pointer;padding:0;font-size:.95rem;text-decoration:underline;font-family:inherit}
+.acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.fb{font-weight:700}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.ex{background:#fbfbf4;border-left:4px solid var(--acc2);padding:.6em .8em;border-radius:6px;margin-top:10px}
+.sol{display:none}.sol.on{display:block}.msg{font-weight:700;margin-right:.3em}
+.rst{background:none;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:1.05rem;color:var(--acc);line-height:1;padding:0;flex:none}
+.rst:hover{background:var(--sel)}
+.head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.rules{font-size:.95rem}
+/* tokens */
+.tray{display:flex;gap:10px;flex-wrap:wrap;align-items:center;min-height:52px;padding:6px;border:1px dashed var(--line);border-radius:8px;background:var(--bg)}
+.tray .lbl{font-size:.8rem;color:var(--muted);margin-right:4px}
+.tok{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.tok.pick{outline:3px solid var(--acc2);outline-offset:2px}
+.bdg{width:38px;height:38px;border-radius:50%;border:2px dashed var(--acc);background:#fff;color:var(--acc);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pin{width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--acc);display:flex;align-items:center;justify-content:center;margin:4px}
+.pin span{transform:rotate(45deg);color:#fff;font-weight:700;font-size:.85rem}
+.pinw{display:flex;flex-direction:column;align-items:center;font-size:.75rem;color:var(--muted)}
+/* ranking */
+.rk{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.prs{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border:1px solid var(--line);border-radius:10px}
+.av{width:52px;height:52px;border-radius:50%;background:#dfe7f1;display:flex;align-items:center;justify-content:center}
+.av svg{width:40px;height:40px}
+.prs b{font-size:.95rem}
+.slot{width:46px;height:46px;border-radius:50%;border:2px dashed var(--grey);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.slot.hot{border-color:var(--acc2);background:var(--sel)}
+/* floor plan */
+.plan{display:grid;grid-template-columns:repeat(3,1fr) 70px;grid-template-rows:auto 34px auto;gap:0;border:2px solid var(--ink);border-radius:4px;max-width:620px;margin:0 auto}
+.off{min-height:92px;border:1px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative}
+.off .nm{position:absolute;top:3px;left:6px;font-size:.78rem;color:var(--muted);font-weight:600}
+.off.hot{background:var(--sel)}
+.cor{grid-column:1 / 4;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);letter-spacing:.15em;background:var(--bg)}
+.stair{grid-column:4;grid-row:1 / 4;border-left:2px solid var(--ink);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:.8rem;color:var(--muted);background:repeating-linear-gradient(0deg,#fff 0 9px,#e9ecf1 9px 11px)}
+.cmp{display:flex;justify-content:space-between;max-width:620px;margin:4px auto 0;font-size:.75rem;color:var(--muted)}
+/* calendar */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#26364d;color:#fff;border-radius:10px 10px 0 0;padding:10px}
+.tm{display:flex;gap:8px;align-items:flex-start;font-size:.85rem}
+.tm .av{width:40px;height:40px;flex:none;background:#3e5471}.tm .av svg{width:30px;height:30px}
+.tm b{display:block;font-size:.92rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;padding:8px}
+.cal u{text-decoration:none;text-align:center;font-size:.8rem;color:var(--muted);font-weight:600}
+.day{height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.day:hover{background:var(--sel)}.day.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.day.we{background:var(--bg);color:#a0a6b1;cursor:default}
+/* timelines */
+.tl{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:0 8px;margin-bottom:6px}
+.tl .who{font-size:.9rem;font-weight:600;text-align:right;line-height:1.15}
+.tl .who small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.trk{display:grid;height:32px;border:1px solid var(--line);border-radius:4px;position:relative;background:#fff;
+ background-image:linear-gradient(90deg,#eef0f4 1px,transparent 1px);}
+.trk>*{grid-row:1}
+.blk{background:var(--busy);border-radius:3px;margin:3px 1px}
+.blk.g{background:var(--grey)}
+.shade{background:#eceef2;margin:0}
+.mt{background:var(--mt);color:#fff;border-radius:4px;margin:2px 1px;font-size:.72rem;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;z-index:2}
+.mt.drag{cursor:grab;touch-action:none;box-shadow:0 0 0 2px #fff inset}
+.task{background:#5b8fc4;color:#fff;border-radius:4px;margin:3px 1px;font-size:.72rem;font-weight:600;display:block;line-height:26px;text-align:center;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;touch-action:none;z-index:2}
+.trk.click{cursor:pointer}
+.axis{position:relative;height:16px;font-size:.72rem;color:var(--muted)}
+.axis i{font-style:normal;position:absolute;top:0;transform:translateX(-50%)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c);border:1px solid #c5cad3}
+.mvb{display:flex;gap:6px;align-items:center;margin:6px 0 0 128px;font-size:.85rem}
+.mvb button{width:34px}
+@media (max-width:700px){
+ .rk{grid-template-columns:repeat(3,1fr)}
+ .team{grid-template-columns:repeat(2,1fr)}
+ .tl{grid-template-columns:78px 1fr}.tl .who{font-size:.8rem}.mvb{margin-left:86px}
+ .mt,.task{font-size:.62rem}
+}
+@media (max-width:480px){
+ .wrap{padding:4px}.exq{padding:10px}
+ .rk{grid-template-columns:repeat(2,1fr)}
+ .off{min-height:76px}
+}
+</style></head><body><div class="wrap" id="w"></div>
+<script>
+const AV=`<svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="8" fill="#7f95b2"/><path d="M5 38c1-9 7-13 15-13s14 4 15 13z" fill="#7f95b2"/></svg>`;
+const AVW=AV.replace(/#7f95b2/g,"#c9d6e8");
+const H=(i,b=9)=>{const m=b*60+30*i;return String(m/60|0).padStart(2,"0")+":"+(m%60?"30":"00")};
+const w=document.getElementById("w");
+
+/* ---------- Κοινό πλαίσιο κάθε παραδείγματος ---------- */
+function card(o){
+ const d=document.createElement("div");d.className="exq";
+ d.innerHTML=`<h2>${o.t}</h2><p class="hint">${o.hint}</p><div class="box rules">${o.text}</div><div class="box"><div class="head"><div class="hint" style="margin:0">${o.how}</div><button class="rst" title="Επαναφορά">↻</button></div><div class="ui"></div></div>
+ <div class="acts"><button class="btn chk">Έλεγχος</button><button class="lnk sl">Δείτε τη λύση</button><span class="fb"></span></div>
+ <div class="ex sol"><span class="msg"></span>${o.ex}</div>`;
+ const ui=d.querySelector(".ui"),fb=d.querySelector(".fb"),sol=d.querySelector(".sol"),msg=d.querySelector(".msg");
+ const clear=()=>{fb.textContent="";fb.className="fb"};
+ const w_=o.mount(ui,clear);
+ d.querySelector(".rst").onclick=()=>{w_.reset();clear();sol.classList.remove("on")};
+ d.querySelector(".chk").onclick=()=>{const r=w_.check();
+  if(r===null){fb.className="fb bad";fb.textContent="Ολοκληρώστε πρώτα την απάντησή σας.";return}
+  if(r){fb.className="fb ok";fb.textContent="";msg.textContent="Σωστά!";sol.classList.add("on")}
+  else{fb.className="fb bad";fb.textContent="Δεν είναι σωστό. Δοκιμάστε ξανά ή δείτε τη λύση.";sol.classList.remove("on")}};
+ d.querySelector(".sl").onclick=()=>{w_.solve();clear();msg.textContent="Σωστή απάντηση (εμφανίζεται στην άσκηση).";sol.classList.add("on")};
+ w.appendChild(d);
+}
+
+/* ---------- Τοποθέτηση δεικτών (κατάταξη, γραφεία) ---------- */
+function placer(ui,cfg,onChange){
+ // cfg: tokens[{id,html}], targets ids, layout(ui) -> returns {tray, slot(id)}
+ let pos={},pick=null;const reset=()=>{pos={};pick=null;draw()};
+ function put(t,tg){ if(tg!=null){for(const k in pos)if(pos[k]===tg)delete pos[k];pos[t]=tg}else delete pos[t];pick=null;onChange();draw()}
+ function tokEl(t){const e=document.createElement("div");e.innerHTML=cfg.tokens.find(x=>x.id==t).html;const n=e.firstElementChild;
+  n.classList.add("tok");if(pick==t)n.classList.add("pick");n.draggable=true;
+  n.onclick=ev=>{ev.stopPropagation();pick=pick==t?null:t;draw()};
+  n.ondragstart=ev=>{ev.dataTransfer.setData("text/plain",t)};return n}
+ function draw(){const L=cfg.layout(ui);
+  L.tray.innerHTML=`<span class="lbl">${cfg.trayLabel}</span>`;
+  cfg.tokens.forEach(x=>{if(pos[x.id]==null)L.tray.appendChild(tokEl(x.id))});
+  const drop=(el,tg)=>{el.ondragover=ev=>{ev.preventDefault();el.classList.add("hot")};el.ondragleave=()=>el.classList.remove("hot");
+   el.ondrop=ev=>{ev.preventDefault();el.classList.remove("hot");put(ev.dataTransfer.getData("text/plain"),tg)};
+   el.onclick=()=>{if(pick!=null)put(pick,tg)}};
+  cfg.targets.forEach(tg=>{const s=L.slot(tg);drop(s,tg);const t=Object.keys(pos).find(k=>pos[k]===tg);if(t!=null)s.appendChild(tokEl(t))});
+  drop(L.tray,null)}
+ draw();return{get:()=>pos,set:p=>{pos={...p};pick=null;draw()},reset}
+}
+
+/* ---------- Παράδειγμα 1 · Κατάταξη ---------- */
+card({t:"Παράδειγμα 1 · Κατάταξη",hint:"Διαβάστε τα στοιχεία και τοποθετήστε τα ταμπελάκια. Πατήστε «Έλεγχος» για να δείτε αν η απάντησή σας είναι σωστή.",
+ text:`<p>Πέντε μεταφραστές της Διεύθυνσης Μεταφράσεων μετέφρασαν τον Οκτώβριο διαφορετικό αριθμό σελίδων ο καθένας.</p><ul>
+ <li>Η Σοφία μετέφρασε λιγότερες σελίδες από την Κατερίνα, αλλά περισσότερες από τον Φώτη.</li>
+ <li>Ο Νίκος και ο Ηλίας κατέλαβαν διαδοχικές θέσεις στην κατάταξη.</li>
+ <li>Ανάμεσα στην Κατερίνα και στον Ηλία μεσολαβούν ακριβώς δύο συνάδελφοί τους.</li>
+ <li>Ο Φώτης δεν μετέφρασε τις λιγότερες σελίδες.</li></ul>`,
+ how:"Σύρετε κάθε ταμπελάκι κάτω από έναν μεταφραστή (ή πατήστε το ταμπελάκι και μετά τη θέση). 1 = περισσότερες σελίδες, 5 = λιγότερες σελίδες.",
+ ex:`<p><b>Βήμα 1.</b> Από το πρώτο στοιχείο προκύπτει η σειρά Κατερίνα &gt; Σοφία &gt; Φώτης. Η Κατερίνα έχει λοιπόν τουλάχιστον δύο συναδέλφους κάτω της, άρα βρίσκεται στην 1η, 2η ή 3η θέση.</p>
+ <p><b>Βήμα 2.</b> Αν ανάμεσα σε δύο πρόσωπα μεσολαβούν ακριβώς δύο, οι θέσεις τους απέχουν κατά 3: είναι 1η–4η ή 2η–5η. Άρα η Κατερίνα είναι 1η (και ο Ηλίας 4ος) ή 2η (και ο Ηλίας 5ος).</p>
+ <ul><li>Αν η Κατερίνα ήταν 2η, ο Ηλίας θα ήταν 5ος και ο Νίκος 4ος. Για τη Σοφία και τον Φώτη θα έμεναν οι θέσεις 1 και 3, αλλά και οι δύο πρέπει να είναι κάτω από την Κατερίνα. Αδύνατο.</li>
+ <li>Άρα η Κατερίνα είναι 1η και ο Ηλίας 4ος. Ο Νίκος είναι 3ος ή 5ος. Αν ήταν 3ος, η Σοφία θα ήταν 2η και ο Φώτης 5ος, κάτι που αποκλείει το τελευταίο στοιχείο. Επομένως ο Νίκος είναι 5ος, η Σοφία 2η και ο Φώτης 3ος.</li></ul>
+ <p><b>Απάντηση:</b> Κατερίνα 1, Σοφία 2, Φώτης 3, Ηλίας 4, Νίκος 5.</p>`,
+ mount(ui,clr){const P=["Κατερίνα","Νίκος","Σοφία","Φώτης","Ηλίας"],key={0:"1",1:"5",2:"2",3:"3",4:"4"};
+  ui.innerHTML=`<div class="tray" style="margin:8px 0 10px"></div><div class="rk">${P.map((p,i)=>`<div class="prs"><div class="av">${AV}</div><b>${p}</b><div class="slot" data-t="${i}"></div></div>`).join("")}</div>`;
+  const pl=placer(ui,{trayLabel:"Ταμπελάκια:",tokens:[1,2,3,4,5].map(n=>({id:String(n),html:`<div class="bdg">${n}</div>`})),targets:[0,1,2,3,4],
+   layout:u=>({tray:u.querySelector(".tray"),slot:t=>{const s=u.querySelector(`.slot[data-t="${t}"]`);s.innerHTML="";return s}})},clr);
+  return{reset:pl.reset,check(){const p=pl.get();if(Object.keys(p).length<5)return null;return Object.entries(p).every(([b,t])=>key[t]===b)},
+   solve(){const s={};for(const t in key)s[key[t]]=+t;pl.set(s)}}}
+});
+
+/* ---------- Παράδειγμα 2 · Δωμάτια ---------- */
+card({t:"Παράδειγμα 2 · Δωμάτια",hint:"Διαβάστε τους όρους και τοποθετήστε τους υπαλλήλους στα γραφεία. Πατήστε «Έλεγχος» για να δείτε αν η απάντησή σας είναι σωστή.",
+ text:`<p>Η Διεύθυνση Δημόσιας Υγείας μιας Περιφέρειας μεταφέρεται σε νέο όροφο, με έξι γραφεία εκατέρωθεν ενός διαδρόμου. Πέντε υπάλληλοι θα πάρουν από ένα γραφείο, οπότε ένα γραφείο θα μείνει κενό. Σε κάθε γραφείο τοποθετείται μόνο ένα πρόσωπο.</p>
+ <p>Ο Αντώνης, ως Προϊστάμενος, παίρνει γωνιακό γραφείο στη βόρεια πλευρά. Η Ελένη, γραμματέας του, κάθεται στο γραφείο ακριβώς απέναντι από το δικό του. Η Παναγιώτα εξυπηρετεί κοινό και πρέπει να βρίσκεται δίπλα στο κλιμακοστάσιο. Ο Μάρκος θέλει γραφείο στη νότια, πιο ήσυχη, πλευρά. Ο Μάρκος και η Ζωή δεν πρέπει να βρίσκονται ούτε σε γειτονικά (δίπλα-δίπλα στην ίδια πλευρά) ούτε σε απέναντι γραφεία. Το γραφείο που θα μείνει κενό βρίσκεται στη βόρεια πλευρά.</p>`,
+ how:"Σύρετε κάθε πρόσωπο σε ένα γραφείο (ή πατήστε το πρόσωπο και μετά το γραφείο).",
+ ex:`<p><b>Βήμα 1: Αντώνης και Ελένη.</b> Η Παναγιώτα πρέπει να είναι στο Γ3 ή στο Γ6 (δίπλα στο κλιμακοστάσιο). Αν ο Αντώνης έπαιρνε το Γ3, η Ελένη θα έπαιρνε το απέναντι Γ6 και δεν θα έμενε θέση για την Παναγιώτα. Άρα ο Αντώνης είναι στο Γ1 και η Ελένη στο Γ4.</p>
+ <p><b>Βήμα 2: Μάρκος.</b> Στη νότια πλευρά μένουν το Γ5 και το Γ6.</p>
+ <ul><li>Αν ο Μάρκος ήταν στο Γ6, η Παναγιώτα θα πήγαινε στο Γ3. Για τη Ζωή θα έμεναν το Γ2 και το Γ5. Το Γ5 είναι γειτονικό του Γ6, άρα η Ζωή θα πήγαινε στο Γ2 και κενό θα έμενε το Γ5, στη νότια πλευρά. Αυτό αντιβαίνει στον τελευταίο όρο.</li>
+ <li>Άρα ο Μάρκος είναι στο Γ5. Η Ζωή δεν μπορεί να είναι στο Γ6 (γειτονικό) ούτε στο Γ2 (απέναντι), οπότε παίρνει το Γ3. Η Παναγιώτα παίρνει το Γ6 και κενό μένει το Γ2, στη βόρεια πλευρά, όπως απαιτείται.</li></ul>
+ <p><b>Απάντηση:</b> Γ1 Αντώνης, Γ2 κενό, Γ3 Ζωή, Γ4 Ελένη, Γ5 Μάρκος, Γ6 Παναγιώτα.</p>`,
+ mount(ui,clr){const P=["Αντώνης","Ελένη","Μάρκος","Ζωή","Παναγιώτα"],key={"Αντώνης":1,"Ελένη":4,"Μάρκος":5,"Ζωή":3,"Παναγιώτα":6};
+  const off=n=>`<div class="off" data-t="${n}"><span class="nm">Γ${n}</span></div>`;
+  ui.innerHTML=`<div class="tray" style="margin:8px 0 10px"></div><div class="cmp"><span>Δυτικά</span><span>Βόρεια πλευρά</span><span>Ανατολικά</span></div>
+  <div class="plan">${off(1)}${off(2)}${off(3)}<div class="stair">Κλιμακοστάσιο</div><div class="cor">ΔΙΑΔΡΟΜΟΣ</div>${off(4)}${off(5)}${off(6)}</div><div class="cmp" style="justify-content:center"><span>Νότια πλευρά</span></div>`;
+  const pl=placer(ui,{trayLabel:"Πρόσωπα:",tokens:P.map(p=>({id:p,html:`<div class="pinw"><div class="pin"><span>${p[0]}</span></div>${p}</div>`})),targets:[1,2,3,4,5,6],
+   layout:u=>({tray:u.querySelector(".tray"),slot:t=>{const s=u.querySelector(`.off[data-t="${t}"]`);s.innerHTML=`<span class="nm">Γ${t}</span>`;return s}})},clr);
+  return{reset:pl.reset,check(){const p=pl.get();if(Object.keys(p).length<5)return null;return P.every(x=>p[x]===key[x])},solve(){pl.set(key)}}}
+});
+
+/* ---------- Παράδειγμα 3 · Ημερολόγιο ---------- */
+card({t:"Παράδειγμα 3 · Ημερολόγιο",hint:"Διαβάστε τη διαθεσιμότητα των στελεχών και σημειώστε τις ημέρες στο ημερολόγιο. Πατήστε «Έλεγχος» για να δείτε αν η απάντησή σας είναι σωστή.",
+ text:`<p>Η Διεύθυνση Ψηφιακής Διακυβέρνησης οργανώνει για τέσσερα στελέχη της εκπαίδευση στο νέο πληροφοριακό σύστημα. Η εκπαίδευση διαρκεί τρεις συνεχόμενες εργάσιμες ημέρες της ίδιας εβδομάδας (Δευτέρα–Παρασκευή) και πρέπει να ξεκινήσει όσο το δυνατόν νωρίτερα μέσα στον μήνα. Ο μήνας έχει 30 ημέρες και η 1η του μήνα είναι Πέμπτη.</p>`,
+ how:"Πατήστε τις ημέρες για να τις σημειώσετε (έως 5). Σημειώστε και τις τρεις ημέρες της εκπαίδευσης.",
+ ex:`<p><b>Βήμα 1.</b> Η Βαρβάρα αποκλείει τις Δευτέρες και η Δέσποινα τις Παρασκευές. Μέσα σε μία εβδομάδα, η μόνη τριάδα συνεχόμενων εργάσιμων ημερών που απομένει είναι Τρίτη–Τετάρτη–Πέμπτη. Με την 1η του μήνα Πέμπτη, οι τριάδες αυτές είναι 6–8, 13–15, 20–22 και 27–29.</p>
+ <ul><li>6–8: ο Αλέξης είναι σε άδεια την 6η.</li>
+ <li>13–15: οι Πέμπτες του μήνα είναι η 1η, η 8η, η 15η, η 22α και η 29η. Η τρίτη Πέμπτη είναι λοιπόν η 15η (και όχι η 22α, όπως θα υπέθετε κανείς μετρώντας από την πρώτη πλήρη εβδομάδα). Ο Γιάννης λείπει, άρα απορρίπτεται.</li>
+ <li>20–22: όλοι είναι διαθέσιμοι.</li></ul>
+ <p><b>Απάντηση:</b> 20, 21 και 22 του μήνα.</p>`,
+ mount(ui,clr){const first=3,n=30,key=[20,21,22],T=[["Αλέξης","Σε άδεια από την 1η έως και την 6η του μήνα."],["Βαρβάρα","Δεν είναι διαθέσιμη τις Δευτέρες."],["Γιάννης","Εκτός έδρας την τρίτη Πέμπτη του μήνα."],["Δέσποινα","Δεν είναι διαθέσιμη τις Παρασκευές."]];
+  let on=new Set();
+  const draw=()=>{ui.innerHTML=`<div style="margin-top:8px"><div class="team">${T.map(([a,b])=>`<div class="tm"><div class="av">${AVW}</div><div><b>${a}</b>${b}</div></div>`).join("")}</div>
+  <div class="cal">${["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"].map(x=>`<u>${x}</u>`).join("")}${"<span></span>".repeat(first)}${[...Array(n)].map((_,i)=>{const d=i+1,we=(i+first)%7>4;return`<button class="day${we?" we":""}${on.has(d)?" on":""}" data-d="${d}" ${we?"disabled":""}>${d}</button>`}).join("")}</div></div>`;
+   ui.querySelectorAll(".day:not(.we)").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(on.has(d))on.delete(d);else if(on.size<5)on.add(d);clr();draw()})};
+  draw();
+  return{reset(){on=new Set();draw()},check(){if(!on.size)return null;return on.size==3&&key.every(d=>on.has(d))},solve(){on=new Set(key);draw()}}}
+});
+
+/* ---------- Χρονογραμμές ---------- */
+function track(N,items,o={}){ // items: [{s,l,cls,txt,title}]
+ return`<div class="trk${o.click?" click":""}" style="grid-template-columns:repeat(${N},1fr);background-size:calc(100%/${N}) 100%" ${o.attr||""}>${items.map(x=>`<div class="${x.cls}" style="grid-column:${x.s+1} / span ${x.l}" ${x.title?`title="${x.title}"`:""} ${x.attr||""}>${x.txt||""}</div>`).join("")}</div>`}
+function axis(N,b){return`<div class="tl"><div></div><div class="axis">${[...Array(N/2+1)].map((_,k)=>`<i style="left:${k*200/N}%">${b+k}</i>`).join("")}</div></div>`}
+function cellAt(el,x,N){const r=el.getBoundingClientRect();return Math.max(0,Math.min(N-1,Math.floor((x-r.left)/r.width*N)))}
+function dragBar(bar,trk,N,len,setStart){ // pointer drag of a bar inside a track
+ bar.onclick=e=>e.stopPropagation();bar.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();const s0=+bar.dataset.s,c0=cellAt(trk,ev.clientX,N);bar.setPointerCapture(ev.pointerId);
+  let last=s0;bar.onpointermove=e=>{const s=Math.max(0,Math.min(N-len,s0+cellAt(trk,e.clientX,N)-c0));if(s!=last){last=s;bar.style.gridColumn=`${s+1} / span ${len}`}};
+  bar.onpointerup=()=>{bar.onpointermove=bar.onpointerup=null;setStart(last)}}}
+
+/* ---------- Παράδειγμα 4 · Επαναπρογραμματισμός ---------- */
+card({t:"Παράδειγμα 4 · Επαναπρογραμματισμός",hint:"Μελετήστε τα ημερολόγια και μετακινήστε τη σύσκεψη. Πατήστε «Έλεγχος» για να δείτε αν η απάντησή σας είναι σωστή.",
+ text:`<p>Η σύσκεψη για τον προϋπολογισμό του 2027 έχει οριστεί σήμερα 10:00–11:00. Λόγω καθυστέρησης της πτήσης της, η Γενική Διευθύντρια Ηρώ θα βρίσκεται στο γραφείο από τις 13:30 και ζήτησε η σύσκεψη να γίνει αργότερα την ίδια ημέρα.</p>
+ <p>Μετακινήστε τη σύσκεψη (διάρκεια 1 ώρα) στη νωρίτερη ώρα κατά την οποία μπορούν να συμμετάσχουν και οι τέσσερις. Οι υπόλοιπες δραστηριότητες δεν μετακινούνται. Η αυτοψία του Στράτου γίνεται εκτός κτιρίου και χρειάζεται 30΄ για να επιστρέψει.</p>`,
+ how:"Σύρετε τη σύσκεψη στη γραμμή «Σύσκεψη» ή πατήστε στη θέση όπου θέλετε να ξεκινά. Η σύσκεψη μετακινείται ταυτόχρονα σε όλα τα ημερολόγια.",
+ ex:`<p>Η σύσκεψη δεν μπορεί να ξεκινήσει πριν τις 13:30. Ελέγχουμε κάθε μισάωρο από εκεί και πέρα:</p><ul>
+ <li>13:30: η Λίνα έχει εκπαίδευση έως τις 14:00.</li>
+ <li>14:00: ο Στράτος έχει αυτοψία έως τις 14:30.</li>
+ <li>14:30: το ημερολόγιο του Στράτου φαίνεται ελεύθερο, αλλά χρειάζεται 30΄ για να επιστρέψει από την αυτοψία, οπότε είναι διαθέσιμος από τις 15:00. Αυτή είναι η «παγίδα» της άσκησης.</li>
+ <li>15:00, 15:30 και 16:00: ο Κώστας έχει τηλεδιάσκεψη 15:30–16:30.</li>
+ <li>16:30–17:30: όλοι είναι ελεύθεροι (η επόμενη δραστηριότητα της Λίνας αρχίζει στις 17:30).</li></ul>
+ <p><b>Απάντηση:</b> 16:30–17:30.</p>`,
+ mount(ui,clr){const N=18,B=9,orig=2,key=15;
+  const R=[["Ηρώ","Γεν. Διευθύντρια",[[0,9,"Πτήση – εκτός γραφείου"]]],["Κώστας","",[[5,4,"Επιτροπή αξιολόγησης"],[13,2,"Τηλεδιάσκεψη με την Ε.Υ.Δ."]]],
+   ["Λίνα","",[[0,2,"Ενημέρωση νέων υπαλλήλων"],[8,2,"Εκπαίδευση"],[17,1,"Σύνταξη αναφοράς"]]],["Στράτος","",[[9,2,"Αυτοψία (εκτός κτιρίου)"]]]];
+  let m=orig;
+  const draw=()=>{ui.innerHTML=`<div style="margin-top:8px">${axis(N,B)}
+   <div class="tl"><div class="who">Σύσκεψη</div>${track(N,[{s:m,l:2,cls:"mt drag",txt:"Σύσκεψη",attr:`data-s="${m}"`}],{click:1,attr:'data-main="1"'})}</div>
+   <div class="mvb"><button class="btn ghost" data-k="-1" title="30΄ νωρίτερα">◀</button><button class="btn ghost" data-k="1" title="30΄ αργότερα">▶</button><span class="muted">Έναρξη: <b>${H(m,B)}</b></span></div>
+   <div style="height:10px"></div>
+   ${R.map(([n,r,bs])=>`<div class="tl"><div class="who">${n}${r?`<small>${r}</small>`:""}</div>${track(N,bs.map(([s,l,t])=>({s,l,cls:"blk",title:`${t} (${H(s,B)}–${H(s+l,B)})`})).concat([{s:m,l:2,cls:"mt",txt:"Σύσκεψη",title:"Σύσκεψη για τον προϋπολογισμό 2027"}]))}</div>`).join("")}
+   <div class="legend"><span style="--c:var(--busy)">Απασχολημένος (περάστε τον δείκτη για λεπτομέρειες)</span><span style="--c:var(--mt)">Σύσκεψη</span><span style="--c:#fff">Ελεύθερος</span></div></div>`;
+   const trk=ui.querySelector('[data-main]'),bar=trk.querySelector(".mt");
+   trk.onclick=e=>{m=Math.min(N-2,cellAt(trk,e.clientX,N));clr();draw()};
+   dragBar(bar,trk,N,2,s=>{m=s;clr();draw()});
+   ui.querySelectorAll(".mvb button").forEach(b=>b.onclick=()=>{m=Math.max(0,Math.min(N-2,m+ +b.dataset.k));clr();draw()})};
+  draw();
+  return{reset(){m=orig;draw()},check(){return m===orig?null:m===key},solve(){m=key;draw()}}}
+});
+
+/* ---------- Παράδειγμα 5 · Προγραμματισμός εργασιών ---------- */
+card({t:"Παράδειγμα 5 · Προγραμματισμός εργασιών",hint:"Διαβάστε τις εργασίες και τοποθετήστε τες στο πρόγραμμά σας. Πατήστε «Έλεγχος» για να δείτε αν η απάντησή σας είναι σωστή.",
+ text:`<p>Σήμερα το ωράριό σας είναι <b>09:00–17:00</b>. Οι γκρι δραστηριότητες είναι ήδη προγραμματισμένες και δεν μετακινούνται. Τοποθετήστε τις πέντε εργασίες στο πρόγραμμα, χωρίς επικαλύψεις, ώστε κάθε εργασία να ξεκινά όσο το δυνατόν νωρίτερα.</p><ul>
+ <li>Έλεγχος αλληλογραφίας (1 ώρα).</li>
+ <li>Τηλεδιάσκεψη με τον Δήμο (1 ώρα): ο Δήμος είναι διαθέσιμος μόνο 11:00–13:00.</li>
+ <li>Σύνταξη εισήγησης (1,5 ώρα).</li>
+ <li>Υπογραφή από τον Διευθυντή (30΄): μετά την ολοκλήρωση της εισήγησης.</li>
+ <li>Πρωτοκόλληση και αποστολή (30΄): τουλάχιστον 30΄ μετά την υπογραφή, μόλις εκδοθεί αριθμός πρωτοκόλλου.</li></ul>`,
+ how:"Πατήστε στη γραμμή κάθε εργασίας για να την τοποθετήσετε ή σύρετέ την. Η γραμμή «Πρόγραμμα» δείχνει τη συνολική εικόνα της ημέρας.",
+ ex:`<p><b>Βήμα 1: η αλυσίδα εισήγηση → υπογραφή → αποστολή.</b> Η εισήγηση χρειάζεται 1,5 ώρα συνεχόμενη. Πριν τις 10:00 δεν χωρά (στις 10:00 αρχίζει η πρώτη γκρι δραστηριότητα). Μετά τις 11:00 θα χωρούσε αν ξεκινούσε στις 11:00 ή στις 11:30, όμως τότε η τηλεδιάσκεψη με τον Δήμο, που πρέπει να γίνει μέσα στο διάστημα 11:00–13:00, δεν θα έβρισκε μία ολόκληρη ώρα ελεύθερη. Αργότερα δεν προλαβαίνει να τελειώσει πριν από τη σύσκεψη των 13:00. Άρα γίνεται 14:00–15:30, η υπογραφή 15:30–16:00 και, μετά από αναμονή 30΄, η αποστολή 16:30–17:00, ακριβώς στο τέλος του ωραρίου.</p>
+ <p><b>Βήμα 2: οι υπόλοιπες εργασίες.</b> Η τηλεδιάσκεψη μπαίνει στη νωρίτερη θέση του επιτρεπόμενου διαστήματος, 11:00–12:00. Ο έλεγχος αλληλογραφίας χωρά ακριβώς στο κενό 09:00–10:00.</p>
+ <p><b>Απάντηση:</b> Αλληλογραφία 09:00–10:00, Τηλεδιάσκεψη 11:00–12:00, Εισήγηση 14:00–15:30, Υπογραφή 15:30–16:00, Αποστολή 16:30–17:00.</p>`,
+ mount(ui,clr){const N=16,B=9,G=[[2,2,"Υποδοχή κοινού"],[8,2,"Σύσκεψη τμήματος"]];
+  const T=[["Αλληλογραφία",2,0],["Τηλεδιάσκεψη",2,4],["Εισήγηση",3,10],["Υπογραφή",1,13],["Αποστολή",1,15]];
+  let st=T.map(()=>null);
+  const draw=()=>{const shade=G.map(([s,l])=>({s,l,cls:"shade"}));
+   ui.innerHTML=`<div style="margin-top:8px">${axis(N,B)}
+   <div class="tl"><div class="who">Πρόγραμμα<small>ημέρας</small></div>${track(N,G.map(([s,l,t])=>({s,l,cls:"blk g",title:`${t} (${H(s,B)}–${H(s+l,B)})`})).concat(T.map((t,i)=>st[i]==null?null:{s:st[i],l:t[1],cls:"task",txt:t[0],title:`${t[0]} (${H(st[i],B)}–${H(st[i]+t[1],B)})`}).filter(Boolean)))}</div>
+   <div style="height:10px"></div>
+   ${T.map((t,i)=>`<div class="tl"><div class="who">${t[0]}<small>${st[i]==null?"—":H(st[i],B)+"–"+H(st[i]+t[1],B)}</small></div>${track(N,shade.concat(st[i]==null?[]:[{s:st[i],l:t[1],cls:"task",txt:t[0],attr:`data-s="${st[i]}"`}]),{click:1,attr:`data-i="${i}"`})}</div>`).join("")}
+   <div class="legend"><span style="--c:var(--grey)">Προγραμματισμένη δραστηριότητα (δεν μετακινείται)</span><span style="--c:#5b8fc4">Εργασία</span></div></div>`;
+   ui.querySelectorAll(".trk[data-i]").forEach(tr=>{const i=+tr.dataset.i,l=T[i][1];
+    tr.onclick=e=>{st[i]=Math.min(N-l,cellAt(tr,e.clientX,N));clr();draw()};
+    const b=tr.querySelector(".task");if(b)dragBar(b,tr,N,l,s=>{st[i]=s;clr();draw()})})};
+  draw();
+  return{reset(){st=T.map(()=>null);draw()},check(){if(st.some(x=>x==null))return null;return T.every((t,i)=>st[i]===t[2])},solve(){st=T.map(t=>t[2]);draw()}}}
+});
+</script></body></html>
