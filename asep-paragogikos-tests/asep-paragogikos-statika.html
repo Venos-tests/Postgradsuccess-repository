@@ -22,7 +22,16 @@ p{margin:.4em 0}ul{margin:.3em 0 .5em 1.2em;padding:0}li{margin:.15em 0}
 .ex{background:#fbfbf4;border-left:4px solid var(--acc2);padding:.6em .8em;border-radius:6px;margin-top:8px}
 .sol{display:none}.sol.on{display:block}.msg{font-weight:700;margin-right:.3em}
 @media (max-width:480px){.wrap{padding:4px}.exq{padding:10px}}
-</style></head><body><div class="wrap" id="w"></div>
+
+.btn{appearance:none;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:8px;padding:.5em 1em;font-size:.95rem;cursor:pointer;font-weight:600;font-family:inherit}
+.btn:hover{background:var(--sel)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tab{appearance:none;border:1px solid var(--line);background:#fff;color:var(--acc);border-radius:8px;padding:.45em .8em;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.tab:hover{background:var(--sel)}.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.exq.off{display:none}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+@media (max-width:480px){.tab{padding:.4em .55em;font-size:.8rem}}
+</style></head><body><div class="wrap"><div class="tabs" id="tabs"></div><div id="w"></div></div>
 <script>
 const L=["Α","Β","Γ","Δ","Ε"];
 const E=[
@@ -92,4 +101,13 @@ E.forEach(e=>{const d=document.createElement("div");d.className="exq";
  ops.forEach(b=>b.onclick=()=>{const c=+b.dataset.i;mark(c);if(c===e.k){closeOthers(sol);msg.textContent="Σωστά!";sol.classList.add("on")}else{msg.textContent="";sol.classList.remove("on")}});
  d.querySelector(".lnk").onclick=()=>{closeOthers(sol);mark(null);msg.textContent="Σωστή απάντηση: "+(e.o.length==3?e.o[e.k]:L[e.k])+".";sol.classList.add("on")};
  w.appendChild(d)});
+
+(function(){const cs=[...document.querySelectorAll(".exq")],T=document.getElementById("tabs");
+ const names=["Κατάταξη","Συλλογισμός","Αν… τότε…","Αληθές / Ψευδές","Πρόγραμμα"];
+ cs.forEach((c,i)=>{const n=document.createElement("div");n.className="pn";
+  n.innerHTML=`<button class="btn" ${i?"":"style=\"visibility:hidden\""}>‹ Προηγούμενο</button><button class="btn" ${i<cs.length-1?"":"style=\"visibility:hidden\""}>Επόμενο ›</button>`;
+  const [a,b]=n.querySelectorAll("button");a.onclick=()=>show(i-1);b.onclick=()=>show(i+1);c.appendChild(n)});
+ function show(k){cs.forEach((c,i)=>c.classList.toggle("off",i!==k));T.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("on",i===k));scrollTo(0,0)}
+ T.innerHTML=names.map((n,i)=>`<button class="tab">${i+1}. ${n}</button>`).join("");
+ T.querySelectorAll(".tab").forEach((t,i)=>t.onclick=()=>show(i));show(0)})();
 </script></body></html>
