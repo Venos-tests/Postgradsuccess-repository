@@ -11,12 +11,19 @@ const same=(q,a)=>sols(q).some(s=>s.every((v,i)=>v===a[i]));
 function cal(d){const dow=x=>(x-1+d.first)%7,days=[...Array(d.n)].map((_,i)=>i+1);
  const first=days.find(x=>dow(x)<5&&d.p.every(p=>p(x,dow(x))));
  return{q:d.q,scene:d.s,f:[{l:"Ημέρα",o:days.map(String),grid:d.first}],ok:a=>a[0]+1===first}}
-function rank(d){const n=d.p.length;
- return{q:d.q,scene:"<ul>"+d.s.map(([x,y])=>`<li>${d.p[x]}: πούλησε περισσότερο από ${d.p[y]}.</li>`).join("")+"</ul>",
- f:d.p.map(p=>({l:p,o:d.p.map((_,i)=>i==0?"1η (περισσότερες πωλήσεις)":i==n-1?n+"η (λιγότερες πωλήσεις)":(i+1)+"η")})),
- ok:a=>new Set(a).size==n&&d.s.every(([x,y])=>a[x]<a[y])}}
-function rooms(d){return{q:d.q,scene:d.s,f:d.p.map(p=>({l:`${p.n} (${p.h} ώρες${p.r?", απαιτεί το "+p.r+" δωμάτιο":""})`,o:d.r})),
- ok:a=>d.r.every((r,j)=>d.p.reduce((s,p,i)=>s+(a[i]==j?p.h:0),0)<=d.cap)&&d.p.every((p,i)=>!p.r||d.r[a[i]]==p.r)}}
+function rank(d){const n=d.p.length,v=d.v||"πούλησε περισσότερο από",lab=d.lab||"πωλήσεις",ex=d.c||[];
+ const li=d.s.map(([x,y])=>d.nom?`<li>${d.nom[x]} ${v} ${d.acc[y]}.</li>`:`<li>${d.p[x]}: ${v} ${d.p[y]}.</li>`).concat(ex.map(c=>`<li>${c.t}</li>`));
+ return{q:d.q,scene:(d.pre||"")+"<ul>"+li.join("")+"</ul>",
+ f:d.p.map(p=>({l:p,o:d.p.map((_,i)=>i==0?"1η (περισσότερες "+lab+")":i==n-1?n+"η (λιγότερες "+lab+")":(i+1)+"η")})),
+ ok:a=>new Set(a).size==n&&d.s.every(([x,y])=>a[x]<a[y])&&ex.every(c=>c.f(a))}}
+function rooms(d){const cap=j=>Array.isArray(d.cap)?d.cap[j]:d.cap,hr=h=>h==1?"1 ώρα":String(h).replace(".",",")+" ώρες";
+ const allow=(p,j)=>(!p.r||d.r[j]==p.r)&&(!p.only||p.only.includes(d.r[j]));
+ const P=d.pos||0,ord=["πρώτη","δεύτερη","τρίτη","τέταρτη"],opts=P?d.r.flatMap(r=>[...Array(P)].map((_,k)=>r+" – "+ord[k])):d.r;
+ const room=v=>P?Math.floor(v/P):v;
+ const okPos=a=>{if(!P)return true;for(let j=0;j<d.r.length;j++){const ks=a.map((v,i)=>[v,i]).filter(([v])=>room(v)==j).map(([v,i])=>[v%P,i]).sort((x,y)=>x[0]-y[0]);
+  if(ks.some(([k],n)=>k!=n))return false;let t=d.open[j];for(const[,i]of ks){const p=d.p[i];if(p.from!=null&&t<p.from)return false;t+=p.h;if(p.to!=null&&t>p.to)return false}}return true};
+ return{q:d.q,scene:d.s,f:d.p.map(p=>({l:`${p.n} (${hr(p.h)}${p.note?", "+p.note:p.r?", απαιτεί το "+p.r+" δωμάτιο":""})`,o:opts})),
+ ok:a=>d.r.every((r,j)=>d.p.reduce((s,p,i)=>s+(room(a[i])==j?p.h:0),0)<=cap(j))&&d.p.every((p,i)=>allow(p,room(a[i])))&&okPos(a)}}
 function resched(d){
  const feas=s=>{if(d.you.some(([a,l])=>a<s+2&&a+l>s))return false;
   return d.p.every(p=>{const hit=p.ap.filter(([a,l])=>a<s+2&&a+l>s);if(!hit.length)return true;
