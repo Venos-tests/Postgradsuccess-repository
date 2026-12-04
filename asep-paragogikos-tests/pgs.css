@@ -1,0 +1,32 @@
+:root{--ink:#1d2433;--muted:#5d6678;--line:#dfe3ea;--bg:#f6f7f9;--acc:#1f4e79;--acc2:#2c6aa0;--ok:#1d7a46;--bad:#b3261e;--sel:#e8f0fa}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:calc(100vh - 20px)}
+h1{font-size:1.3rem;margin:0 0 6px;color:var(--acc)}p{margin:.4em 0}.muted{color:var(--muted)}
+.btn{appearance:none;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:.6em 1.1em;font-size:1rem;cursor:pointer;font-weight:600;display:inline-block;text-align:center}
+.btn:hover{background:var(--acc2)}.btn.ghost{background:#fff;color:var(--acc)}.btn.ghost:hover{background:var(--sel)}.btn:disabled{opacity:.45;cursor:default}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem;padding:.2em .6em;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.timer.low{color:#fff;background:var(--bad);border-color:var(--bad)}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted);padding:0}
+.dot.ans{background:var(--sel);border-color:var(--acc2);color:var(--acc)}.dot.cur{outline:2px solid var(--acc);outline-offset:1px}
+.qhead{font-weight:700;margin:2px 0 8px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.hint{font-size:.85rem;color:var(--muted);margin:.3em 0}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:4px}.nav .btn{flex:1}
+.score{font-size:2.1rem;font-weight:800;color:var(--acc);margin:.1em 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:.4em .3em;text-align:center}th{font-size:.8rem;color:var(--muted);font-weight:600}
+td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+.rev{border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}.rev summary{cursor:pointer;padding:.6em .8em;background:var(--bg);font-weight:600}.rev .body{padding:10px}
+.ex{background:#fbfbf4;border-left:4px solid var(--acc2);padding:.6em .8em;border-radius:6px;margin-top:8px}
+.tag{display:inline-block;padding:0 .5em;border-radius:6px;font-size:.8rem;margin-left:.3em}.tag.ok{background:#e3f3ea;color:var(--ok)}.tag.bad{background:#fbe7e5;color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.hide{display:none!important}ul{margin:.4em 0 .6em 1.2em;padding:0}
+/* interactive */
+.bar{display:flex;align-items:center;gap:6px;margin:3px 0}.bar b{flex:0 0 74px;font-size:.85rem}.bar>div{flex:1;display:grid;grid-template-columns:repeat(18,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.bar i{height:20px;border-left:1px solid #eef0f4;font-style:normal;font-size:.62rem;color:var(--muted);text-align:left;line-height:20px}.bar i.x{background:#44546a}.bar i.f{background:#b9c2d0}.bar.ax>div{border:0}.bar.ax i{height:auto;border:0}
+.fld{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;flex-wrap:wrap}.fld select{font:inherit;padding:.35em .5em;border:1px solid var(--line);border-radius:8px;min-width:150px;background:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:420px}.cal u{text-decoration:none;text-align:center;font-size:.8rem;color:var(--muted)}
+.day{padding:.5em 0;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;cursor:pointer}.day.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(max-width:480px){.wrap{padding:4px}.card{padding:10px}.dot{width:25px;height:25px;font-size:.72rem}.dots{gap:4px}.top{align-items:flex-start}h1{font-size:1.15rem}.bar b{flex-basis:52px;font-size:.75rem}.bar i{font-size:.5rem}}
