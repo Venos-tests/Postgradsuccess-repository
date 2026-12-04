@@ -89,7 +89,13 @@ p{margin:.4em 0}ul{margin:.3em 0 .5em 1.2em;padding:0}li{margin:.15em 0}
  .rk{grid-template-columns:repeat(2,1fr)}
  .off{min-height:76px}
 }
-</style></head><body><div class="wrap" id="w"></div>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tab{appearance:none;border:1px solid var(--line);background:#fff;color:var(--acc);border-radius:8px;padding:.45em .8em;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.tab:hover{background:var(--sel)}.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.exq.off{display:none}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+@media (max-width:480px){.tab{padding:.4em .55em;font-size:.8rem}}
+</style></head><body><div class="wrap"><div class="tabs" id="tabs"></div><div id="w"></div></div>
 <script>
 const AV=`<svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="8" fill="#7f95b2"/><path d="M5 38c1-9 7-13 15-13s14 4 15 13z" fill="#7f95b2"/></svg>`;
 const AVW=AV.replace(/#7f95b2/g,"#c9d6e8");
@@ -259,4 +265,14 @@ card({t:"Παράδειγμα 5 · Προγραμματισμός εργασιώ
   draw();
   return{reset(){st=T.map(()=>null);draw()},check(){if(st.some(x=>x==null))return null;return T.every((t,i)=>st[i]===t[2])},solve(){st=T.map(t=>t[2]);draw()}}}
 });
+
+/* ---------- Καρτέλες: ένα παράδειγμα τη φορά ---------- */
+(function(){const cs=[...document.querySelectorAll(".exq")],T=document.getElementById("tabs");
+ const names=cs.map(c=>c.querySelector("h2").textContent.split("·")[1].trim());
+ cs.forEach((c,i)=>{const n=document.createElement("div");n.className="pn";
+  n.innerHTML=`<button class="btn ghost" ${i?"":"disabled style=\"visibility:hidden\""}>‹ Προηγούμενο</button><button class="btn ghost" ${i<cs.length-1?"":"style=\"visibility:hidden\""}>Επόμενο ›</button>`;
+  const [a,b]=n.querySelectorAll("button");a.onclick=()=>show(i-1);b.onclick=()=>show(i+1);c.appendChild(n)});
+ function show(k){cs.forEach((c,i)=>c.classList.toggle("off",i!==k));T.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("on",i===k));scrollTo(0,0)}
+ T.innerHTML=names.map((n,i)=>`<button class="tab">${i+1}. ${n}</button>`).join("");
+ T.querySelectorAll(".tab").forEach((t,i)=>t.onclick=()=>show(i));show(0)})();
 </script></body></html>
