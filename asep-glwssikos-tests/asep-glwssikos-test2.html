@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Γλωσσικός συλλογισμός ΑΣΕΠ – Τεστ 2</title><link rel="stylesheet" href="pgs.css"></head>
+<body><div class="wrap">
+<div id="intro" class="card"><h1>Γλωσσικός συλλογισμός ΑΣΕΠ – Τεστ 2</h1>
+<p class="muted">Κατανόηση κειμένου (εκτίμησή μας) – postgradsuccess.org</p>
+<p class="note">Η μορφή αυτή δεν έχει χρησιμοποιηθεί ακόμη από το ΑΣΕΠ. Αποτελεί εκτίμηση του postgradsuccess.org με βάση τη διεθνή πρακτική (π.χ. EPSO).</p>
+<ul><li>6 ερωτήσεις πολλαπλής επιλογής πάνω σε 4 σύντομα κείμενα.</li><li>Χρόνος: <b>8 λεπτά</b> (υποβολή αυτόματα στη λήξη).</li>
+<li>Μπορείτε να μετακινείστε ελεύθερα ανάμεσα στις ερωτήσεις και να αλλάζετε απαντήσεις.</li>
+<li>Κάθε ερώτηση έχει μία μόνο σωστή απάντηση. Στο τέλος βλέπετε τη βαθμολογία. Στην ενότητα «Αναλυτικά», πατώντας σε κάθε ερώτηση, εμφανίζονται η σωστή απάντηση και η εξήγησή της.</li></ul>
+<button class="btn" id="start">Έναρξη τεστ</button></div>
+<div id="test" class="card hide"><div class="top"><div class="dots" id="dots"></div><div class="timer" id="timer"></div></div>
+<div class="qhead" id="qhead"></div><div class="box" id="scene"></div>
+<div class="nav"><button class="btn ghost" id="prev">‹ Πίσω</button><button class="btn ghost" id="finish">Υποβολή</button><button class="btn" id="next">Επόμενη ›</button></div></div>
+<div id="res" class="card hide"><h1>Αποτέλεσμα</h1><div class="score" id="score"></div><p class="muted" id="tmsg"></p><table id="tbl"></table>
+<div class="row"><button class="btn ghost" id="again">Νέα προσπάθεια</button></div><h1 style="margin-top:18px;font-size:1.1rem">Αναλυτικά</h1><p class="muted">Πατήστε σε κάθε ερώτηση για να δείτε τη σωστή απάντηση και την εξήγησή της.</p><div id="review"></div></div>
+</div>
+<script src="mc.js"></script><script src="g2.js"></script>
+<script>MC.run(Q2,P2,{limit:480});</script></body></html>
