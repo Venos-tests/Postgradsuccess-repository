@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αντίληψη Χώρου ΑΣΕΠ – Online τεστ 1</title><link rel="stylesheet" href="pgs.css"><style>.qtext{margin-top:.6em}.hint .ref,.ex .ref{display:block;text-align:center;margin:4px 0 8px}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.opt{flex-direction:column;align-items:center;gap:4px;padding:6px 4px}.opt .k{order:2;width:1.6em}.opt>span:last-child{width:100%;display:flex;justify-content:center}
+@media(max-width:560px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}}</style></head>
+<body><div class="wrap">
+<div id="intro" class="card"><h1>Αντίληψη Χώρου ΑΣΕΠ – Online τεστ 1</h1>
+<p class="muted">Περιστροφή σχήματος, στη μορφή που χρησιμοποίησε το ΑΣΕΠ – postgradsuccess.org</p>
+<ul><li>10 ερωτήσεις. Σε κάθε ερώτηση δίνεται ένα σχήμα και πέντε επιλογές (Α–Ε). Μόνο μία είναι το αρχικό σχήμα μετά από περιστροφή (δεξιόστροφη ή αριστερόστροφη), χωρίς αναστροφή.</li><li>Χρόνος: <b>7΄30΄΄</b>, δηλαδή 45 δευτερόλεπτα ανά ερώτηση (υποβολή αυτόματα στη λήξη). Ο χρόνος είναι δική μας σύσταση.</li><li>Δυσκολία: από μέτρια έως πολύ δύσκολη.</li>
+<li>Μπορείτε να μετακινείστε ελεύθερα ανάμεσα στις ερωτήσεις και να αλλάζετε απαντήσεις.</li>
+<li>Στο τέλος βλέπετε τη βαθμολογία. Στην ενότητα «Αναλυτικά», πατώντας σε κάθε ερώτηση, εμφανίζονται η σωστή απάντηση και η εξήγηση για όλες τις επιλογές.</li></ul>
+<button class="btn" id="start">Έναρξη τεστ</button></div>
+<div id="test" class="card hide"><div class="top"><div class="dots" id="dots"></div><div class="timer" id="timer"></div></div>
+<div class="qhead" id="qhead"></div><div class="box" id="scene"></div>
+<div class="nav"><button class="btn ghost" id="prev">‹ Πίσω</button><button class="btn ghost" id="finish">Υποβολή</button><button class="btn" id="next">Επόμενη ›</button></div></div>
+<div id="res" class="card hide"><h1>Αποτέλεσμα</h1><div class="score" id="score"></div><p class="muted" id="tmsg"></p><table id="tbl"></table>
+<div class="row"><button class="btn ghost" id="again">Νέα προσπάθεια</button></div><h1 style="margin-top:18px;font-size:1.1rem">Αναλυτικά</h1><p class="muted">Πατήστε σε κάθε ερώτηση για να δείτε τη σωστή απάντηση και την εξήγησή της.</p><div id="review"></div></div>
+</div>
+<script src="mc.js"></script><script src="xwros1.js"></script>
+<script>MC.run(Q1,P1,{limit:450});</script></body></html>
